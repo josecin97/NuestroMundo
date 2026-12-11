@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tres años, un libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3e9d6;--card:#faf3e4;--ink:#2d2231;--soft:#6e5c66;--acc:#8c2f46;--gold:#a8812f;--line:#d9c8a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#18131c;--card:#221b27;--ink:#efe4d2;--soft:#b7a6ad;--acc:#e07a92;--gold:#d9b36a;--line:#3a2f40;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#18131c;--card:#221b27;--ink:#efe4d2;--soft:#b7a6ad;--acc:#e07a92;--gold:#d9b36a;--line:#3a2f40;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper) radial-gradient(rgba(120,90,50,.06) 1px,transparent 1px) 0 0/4px 4px;color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.7;overflow-x:hidden}
+.cor,h2,.t,.ent b{font-family:"Cormorant Garamond",Georgia,serif}
+.scr{font-family:"Pinyon Script","Cormorant Garamond",cursive;font-weight:400}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:calc(28px + env(safe-area-inset-top,0px)) 24px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;color:#f6e9dc;background:radial-gradient(ellipse at 50% 0,#3b2350 0,#1b1330 50%,#0d0a1a 100%)}
+.gate[hidden]{display:none}
+.gate form{width:100%;max-width:340px;padding:42px 26px;border:1px solid #d9b36a;outline:1px solid rgba(217,179,106,.4);outline-offset:6px;border-radius:4px}
+.gate .k{letter-spacing:.4em;font-size:11px;color:#d9b36a;text-transform:uppercase}
+.gate h2{font-size:58px;margin:8px 0 2px;color:#f0d49a;line-height:1.1}
+.gate p{margin:0 0 20px;color:#cdbdd2;font-style:italic}
+.gate input{width:100%;padding:13px;font:inherit;text-align:center;color:#f6e9dc;background:rgba(255,255,255,.07);border:1px solid #6b5580;border-radius:3px;margin-bottom:12px}
+.gate input:focus{outline:2px solid #d9b36a;border-color:transparent}
+.gate button{width:100%;padding:13px;font:inherit;letter-spacing:.2em;text-transform:uppercase;font-size:14px;color:#1b1330;background:#d9b36a;border:0;border-radius:3px;cursor:pointer}
+#err{min-height:24px;margin-top:12px;color:#f09aaa;font-size:15px}
+#hint{font-size:15px;color:#cdbdd2}
+.sky{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f6e9dc;padding:calc(50px + env(safe-area-inset-top,0px)) 22px 110px;background:radial-gradient(ellipse at 50% 0,#3b2350 0,#1b1330 50%,#0d0a1a 100%);overflow:hidden}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--paper))}
+.st{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.sky>*{position:relative;z-index:1}
+.cons{width:150px;height:135px;margin-bottom:6px}
+.cons polyline{fill:none;stroke:#d9b36a;stroke-width:1;stroke-dasharray:700;stroke-dashoffset:700;animation:dr 6s .4s ease forwards}
+.cons circle{fill:#f0d49a}
+@keyframes dr{to{stroke-dashoffset:0}}
+.sky .k{letter-spacing:.4em;font-size:11px;color:#d9b36a;text-transform:uppercase}
+h1{font-size:clamp(76px,26vw,150px);line-height:1;margin:4px 0 6px;color:#f0d49a;text-shadow:0 0 30px rgba(240,212,154,.35)}
+.frase{font-style:italic;font-size:clamp(20px,5vw,24px);min-height:36px;color:#e9dcc9;margin:0 0 14px}
+.cnt{margin-top:18px;padding:7px 18px;border:1px solid #d9b36a;border-radius:99px;color:#d9b36a;font-size:15px}
+.cnt:empty{display:none}
+.cue{position:absolute!important;bottom:40px;left:0;right:0;z-index:2;color:#d9b36a;font-size:13px;letter-spacing:.3em;text-transform:uppercase;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.wrap{max-width:660px;margin:0 auto;padding:0 22px}
+.ch{padding:56px 0 8px}
+.num{text-align:center;letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+h2{font-weight:600;font-size:clamp(38px,10vw,52px);text-align:center;margin:6px 0 10px;line-height:1.1}
+.ep{font-style:italic;text-align:center;color:var(--soft);max-width:430px;margin:0 auto 30px;line-height:1.5}
+.ep::before{content:"«"}.ep::after{content:"»"}
+.orn{text-align:center;color:var(--gold);font-size:26px;margin:44px 0 0}
+.pro p{margin:0 0 16px;text-align:justify;hyphens:auto}
+.pro p:first-child::first-letter{float:left;font-family:"Cormorant Garamond",Georgia,serif;font-size:76px;line-height:.8;padding:6px 10px 0 0;color:var(--acc);font-weight:600}
+.tl{border-left:1px dashed var(--gold);margin-left:8px;padding-left:24px}
+.tl .it{position:relative;margin-bottom:26px}
+.tl .it::before{content:"✦";position:absolute;left:-33px;top:2px;width:18px;text-align:center;background:var(--paper);color:var(--acc);font-size:15px}
+.tl .f{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.tl .t{font-size:28px;font-weight:600;line-height:1.15;margin:2px 0 4px}
+.tl p{margin:0;color:var(--soft)}
+.ent{padding:12px 0;border-bottom:1px dotted var(--gold)}
+.ent b{font-size:28px;color:var(--acc);font-weight:600}
+.ent i{font-size:14px;color:var(--soft);margin:0 6px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;padding:8px 4px}
+.pol{position:relative;background:#fff;padding:9px 9px 38px;box-shadow:0 6px 18px rgba(0,0,0,.2);transform:rotate(var(--r))}
+.pol::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:rgba(217,179,106,.55);transform:rotate(-3deg)}
+.pol .im{position:relative;aspect-ratio:1;background:#efe6d6;display:grid;place-items:center;color:#8c2f46;font-size:30px;overflow:hidden}
+.pol img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pol .c{position:absolute;left:6px;right:6px;bottom:6px;text-align:center;font-family:"Pinyon Script",cursive;font-size:21px;line-height:1.1;color:#4a3a40}
+.lado{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+.lado::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{display:flex;align-items:center;gap:16px;padding:14px 16px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:6px;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
+a.card:hover{transform:translateY(-2px);border-color:var(--acc)}
+.card.feat{border-color:var(--gold)}
+.vin{position:relative;flex:none;width:58px;height:58px;border-radius:50%;background:conic-gradient(#17131c,#3d3548,#17131c 25%,#17131c 50%,#3d3548 75%,#17131c)}
+.vin::before{content:"";position:absolute;inset:18px;border-radius:50%;background:var(--acc)}
+.vin::after{content:"";position:absolute;inset:27px;border-radius:50%;background:var(--paper)}
+a.card:hover .vin{animation:sp 2s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.card.off{opacity:.55}.card.off .vin::before{background:var(--soft)}
+.card .t{font-size:24px;font-weight:600;line-height:1.15}
+.card .s{font-size:16px;color:var(--soft);font-style:italic}
+.song{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:6px;color:inherit;text-decoration:none}
+a.song:hover{border-color:var(--acc)}
+.song .n{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:18px}
+.song .t{font-size:22px;font-weight:600;line-height:1.15}
+.song .s{font-size:15px;color:var(--soft);font-style:italic}
+.song.off{opacity:.55}
+.emb{display:block;width:100%;border:0;border-radius:8px;margin:0 0 10px;min-height:152px}
+#mbtn{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--acc);font-size:18px;cursor:pointer}
+#mbtn.on{display:block}
+.letter{position:relative;margin-top:36px;padding:48px 26px 30px;background:var(--card);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:5px;border-radius:3px}
+.seal{position:absolute;top:-30px;left:50%;margin-left:-30px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c0485f,#7a2237);color:#f5d6dc;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.letter p{margin:0 0 16px}
+.fir{font-size:44px;color:var(--acc);text-align:right;line-height:1.1;margin-top:22px}
+.fin{text-align:center;padding:60px 20px 70px;color:var(--soft)}
+.fin .scr{font-size:52px;color:var(--acc);line-height:1.1}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.st,.cue,a.card:hover .vin{animation:none}.cons polyline{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+<form id="gf" autocomplete="off">
+  <div class="k">Un libro en tres años</div>
+  <h2 class="scr">Solo para <span id="gn">ti</span></h2>
+  <p>Escribe la clave para abrirlo.</p>
+  <input id="pw" type="password" placeholder="Clave" aria-label="Clave">
+  <button type="submit">Abrir ♥</button>
+  <div id="err"></div><div id="hint"></div>
+</form>
+</div>
+<main id="app" hidden>
+<header class="sky" id="sky">
+  <svg class="cons" viewBox="0 0 200 180" aria-hidden="true"><polyline points="100,165 60,125 30,88 25,52 45,26 75,24 100,50 125,24 155,26 175,52 170,88 140,125 100,165"/><g id="cd"></g></svg>
+  <div class="k">Tres años · Una historia</div>
+  <h1 class="scr" id="nombre">Mi amor</h1>
+  <p class="frase" id="frase"></p>
+  <div class="cnt" id="count"></div>
+  <div class="cue">Desliza</div>
+</header>
+<div class="wrap">
+<section class="ch"><div class="num">Prólogo</div><h2>Antes de empezar</h2><p class="ep">Hay personas que llegan como quien abre una ventana: de pronto, la casa entera huele a primavera.</p><div class="pro rv" id="pro"></div></section>
+<div class="orn">❦</div>
+<section class="ch"><div class="num">Capítulo I</div><h2>El comienzo</h2><p class="ep">Nadie sabe el día exacto en que empieza el amor, pero uno sí recuerda la hora en que dejó de ser extraño.</p><div class="tl rv" id="tl"></div></section>
+<div class="orn">❦</div>
+<section class="ch"><div class="num">Capítulo II</div><h2>Pequeño diccionario de ti</h2><p class="ep">Amar es aprender de memoria a alguien, sin querer, sin libreta, sin examen.</p><div class="rv" id="dic"></div></section>
+<div class="orn">❦</div>
+<section class="ch"><div class="num">Capítulo III</div><h2>Instantes</h2><p class="ep">Una fotografía es la forma más humilde de detener el tiempo, y la más tierna de desobedecerlo.</p><div class="gal rv" id="gal"></div></section>
+<div class="orn">❦</div>
+<section class="ch"><div class="num">Capítulo IV</div><h2>Mi voz para ti</h2><p class="ep">La voz es lo único que viaja sin equipaje y llega siempre completa.</p><div class="rv" id="list"></div></section>
+<div class="orn">❦</div>
+<section class="ch"><div class="num">Capítulo V</div><h2>Nuestra banda sonora</h2><p class="ep">Hay canciones que son una casa a la que siempre se puede volver.</p><div class="rv" id="mus"></div></section>
+<div class="orn">❦</div>
+<section class="ch"><div class="num">Epílogo</div><h2>Una carta</h2><p class="ep">Lo que se dice con amor no se gasta: se hereda.</p><div class="letter rv"><div class="seal">♥</div><div id="letter"></div></div></section>
+</div>
+<audio id="bg" loop></audio><button id="mbtn" type="button" aria-label="Música">♫</button>
+<div class="fin"><div class="scr">Continuará…</div><p>Te elijo hoy y te seguiré eligiendo.</p></div>
+</main>
+<script>
+// ===== EDITA AQUÍ =====
+var CLAVE = "3 años";       // Clave (no distingue mayúsculas ni tildes)
+var PISTA = "";             // Pista opcional bajo la clave
+var NOMBRE = "Alizee";
+var FECHA = "";             // Inicio de la relación AAAA-MM-DD (activa el contador)
+var FRASE = "{N}, tu nombre es mi palabra favorita";
+var FIRMA = "Con todo mi amor";
+var MUSICA_FONDO = "";     // Nombre de un mp3 en la misma carpeta, ej. "nuestra-cancion.mp3". Suena al abrir el libro, con botón para pausar
+var CANCIONES = [          // u: enlace de Spotify o YouTube. e: enlace de incrustación (opcional, solo en la web ya alojada)
+ {t:"Nuestra canción", s:"La que suena cuando pienso en ti", u:"", e:""},
+ {t:"La que me recuerda a ti", s:"Escúchala pensando en nosotros", u:"", e:""},
+ {t:"Para bailar contigo", s:"Aunque sea en la sala", u:"", e:""},
+ {t:"Para los días tranquilos", s:"Para descansar y respirar", u:"", e:""}
+];
+var PROLOGO = ["Este no es un regalo cualquiera. Es un libro pequeño, hecho con las cosas que a veces no alcanzo a decirte en voz alta.","Tiene capítulos de nuestra historia, un diccionario con tu nombre, imágenes y mi voz, guardada para que te acompañe cuando me necesites. Léelo despacio, sin prisa, como se leen las cosas que importan."];
+var HISTORIA = [
+ {f:"El comienzo", t:"El día que nos conocimos", d:"Aquí cuenta cómo fue: dónde estaban, qué sentiste, qué recuerdas de ese primer momento."},
+ {f:"Primeras veces", t:"Nuestras primeras salidas", d:"Aquí va un recuerdo de esos primeros días, cuando todo era nuevo y nos íbamos conociendo."},
+ {f:"Lo que nos hizo crecer", t:"Los momentos que nos unieron más", d:"Escribe un momento difícil o especial que vivieron juntos y que los hizo más fuertes."},
+ {f:"Hoy", t:"Tres años después", d:"Tres años de risas, de apoyo y de elegirnos todos los días."}
+];
+var DICC = [["hogar","m.","Cualquier lugar donde estás tú."],["calma","f.","Lo que ocurre en mí cuando dices mi nombre."],["sonrisa","f.","Pequeño acto de magia que me arregla el día."],["ternura","f.","Lo que sobra en tus manos y alcanza para los dos."],["abrazo","m.","Idioma que solo tú y yo hablamos con fluidez."],["paciencia","f.","Tu manera más silenciosa de querer."],["risa","f.","El mejor ruido del mundo."],["lugar seguro","loc.","Tu hombro, a cualquier hora."],["{N}","n. propio","Mi lugar favorito, mi mejor casualidad. Antónimo: ninguno."]];
+var FOTOS = [  // src: nombre de la foto en la misma carpeta, por ejemplo "foto1.jpg"
+ {src:"", c:"Aquí va una foto nuestra"},{src:"", c:"Un día que no olvido"},
+ {src:"", c:"Tu sonrisa favorita"},{src:"", c:"Nuestro lugar"},
+ {src:"", c:"Juntos"},{src:"", c:"Siempre contigo"}
+];
+var CARTA = [
+ "Si estás leyendo esto, es porque quise decirte con palabras lo que a veces se me queda dentro.",
+ "Estos tres años contigo han sido de lo mejor que me ha pasado. Contigo aprendí lo que es sentirme en casa, tener a alguien que me escucha, me sostiene cuando todo pesa y se alegra de verdad con mis alegrías.",
+ "Lo que más deseo es que te sientas querida, que sepas que eres suficiente tal como eres y que alguien te ama profundamente, incluso en los días en que tú misma no lo creas.",
+ "Gracias por cada risa, por cada abrazo, por tu paciencia, por creer en mí y por quedarte. Gracias por ser mi compañera, mi mejor amiga y mi lugar seguro.",
+ "Hoy cumplimos tres años, pero lo que siento por ti va mucho más allá de una fecha. Te amo, te elijo hoy y te seguiré eligiendo todos los días que vengan."
+];
+// En cada "u" pega el enlace de Drive del audio (compartir: cualquiera con el enlace)
+var SECCIONES = [
+ {t:"Para empezar", f:true, a:[{t:"Antes de escuchar todo", s:"Por qué grabé esto para ti", u:""}]},
+ {t:"Cuando me necesites", a:[
+  {t:"Cuando me extrañes", s:"Cierra los ojos y respira", u:""},
+  {t:"Cuando tengas un mal día", s:"Estoy contigo", u:""},
+  {t:"Cuando no puedas dormir", s:"Respira conmigo", u:""},
+  {t:"Cuando estés estresada", s:"Un paso a la vez", u:""},
+  {t:"Cuando necesites reírte", s:"Emergencia de risas", u:""},
+  {t:"Cuando dudes de ti", s:"Así te veo yo", u:""}]},
+ {t:"Cada día", a:[
+  {t:"Buenos días", s:"Para empezar bonito", u:""},
+  {t:"Buenas noches", s:"Para cerrar los ojos en paz", u:""}]},
+ {t:"Fechas especiales", a:[
+  {t:"En tu cumpleaños", s:"Tu día", u:""},
+  {t:"Cuando cumplamos 4 años", s:"Otro año a tu lado", u:""}]}
+];
+// ======================
+function $(i){return document.getElementById(i)}
+function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g,"")}
+var N=NOMBRE||"Mi amor", RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+$("hint").textContent=PISTA?"Pista: "+PISTA:"";
+$("gn").textContent=NOMBRE||"ti";$("nombre").textContent=N;document.title="Para "+N+", un libro en tres años";
+if(FECHA){var d=Math.floor((Date.now()-new Date(FECHA+"T00:00:00"))/864e5);if(d>0)$("count").textContent="Llevamos "+d.toLocaleString("es")+" días escribiendo esta historia"}
+$("pro").innerHTML=PROLOGO.map(function(p){return "<p>"+p+"</p>"}).join("");
+$("tl").innerHTML=HISTORIA.map(function(x){return '<div class="it"><div class="f">'+x.f+'</div><div class="t cor">'+x.t+'</div><p>'+x.d+'</p></div>'}).join("");
+$("dic").innerHTML=DICC.map(function(x){return '<div class="ent"><b>'+x[0].replace("{N}",N)+'</b><i>'+x[1]+'</i>'+x[2]+'</div>'}).join("");
+var rot=[-3,2,-1.5,3,-2.5,1.5];
+$("gal").innerHTML=FOTOS.map(function(x,i){return '<div class="pol" style="--r:'+rot[i%6]+'deg"><div class="im">'+(x.src?'<img src="'+x.src+'" alt="'+x.c+'" loading="lazy">':"♥")+'</div><div class="c">'+x.c+'</div></div>'}).join("");
+$("list").innerHTML=SECCIONES.map(function(s,i){return '<div class="lado">Lado '+"ABCD".charAt(i)+" · "+s.t+'</div>'+s.a.map(function(x){var on=!!x.u;return (on?'<a href="'+x.u+'" target="_blank" rel="noopener"':'<div')+' class="card'+(s.f?" feat":"")+(on?"":" off")+'"><span class="vin"></span><span><span class="t">'+x.t+'</span><br><span class="s">'+(on?x.s:"Muy pronto")+'</span></span>'+(on?'</a>':'</div>')}).join("")}).join("");
+$("letter").innerHTML=CARTA.map(function(p){return "<p>"+p+"</p>"}).join("")+'<div class="fir scr">'+FIRMA+', '+N+'</div>';
+$("mus").innerHTML=CANCIONES.map(function(x){var on=!!x.u;return (x.e?'<iframe class="emb" src="'+x.e+'" loading="lazy" allow="encrypted-media" title="'+x.t+'"></iframe>':'')+(on?'<a href="'+x.u+'" target="_blank" rel="noopener"':'<div')+' class="song'+(on?"":" off")+'"><span class="n">♪</span><span><span class="t">'+x.t+'</span><br><span class="s">'+(on?x.s:"Muy pronto")+'</span></span>'+(on?'</a>':'</div>')}).join("");
+var s="";for(var i=0;i<70;i++){var z=Math.random()*2+1;s+='<span class="st" style="left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-delay:-'+Math.random()*3+'s;animation-duration:'+(2+Math.random()*3)+'s"></span>'}
+$("sky").insertAdjacentHTML("afterbegin",s);
+$("cd").innerHTML="100,165 60,125 30,88 25,52 45,26 75,24 100,50 125,24 155,26 175,52 170,88 140,125".split(" ").map(function(p){var a=p.split(",");return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="2.4"/>'}).join("");
+function typeIt(el,t){if(RM){el.textContent=t;return}var i=0;(function n(){el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(n,55)})()}
+function initMusic(){if(!MUSICA_FONDO)return;var a=$("bg"),b=$("mbtn");a.src=MUSICA_FONDO;b.classList.add("on");b.textContent="❚❚";var p=a.play();if(p&&p.catch)p.catch(function(){b.textContent="♫"});b.onclick=function(){if(a.paused){a.play();b.textContent="❚❚"}else{a.pause();b.textContent="♫"}}}
+function reveal(){var els=document.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.08});els.forEach(function(e){o.observe(e)})}
+$("gf").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(norm($("pw").value)===norm(CLAVE)){$("gate").hidden=true;$("app").hidden=false;window.scrollTo(0,0);reveal();typeIt($("frase"),FRASE.replace("{N}",N));initMusic()}
+ else{$("err").textContent="Esa no es la clave, inténtalo otra vez ♥"}
+});
+</script>
+</body>
+</html>
